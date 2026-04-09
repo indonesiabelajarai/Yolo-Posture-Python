@@ -1,0 +1,24 @@
+# Virtual environment
+venv/
+
+# YOLOv8 model weights (large binary — download automatically on first run)
+*.pt
+*.onnx
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Claude Code internal
+.claude/
+
+# Ultralytics run artifacts
+runs/

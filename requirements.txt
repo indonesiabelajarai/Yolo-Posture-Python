@@ -1,0 +1,15 @@
+# Real-Time Posture Analyzer — Dependencies
+#
+# GPU (CUDA) Note for RTX 5070 (Blackwell / Ada Lovelace):
+#   Install PyTorch with the correct CUDA toolkit first:
+#   https://pytorch.org/get-started/locally/
+#   e.g.:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+#   Then install the rest of the packages below.
+#
+# CPU-only (no GPU):
+#   pip install -r requirements.txt   (torch will be pulled automatically as a CPU build)
+
+ultralytics>=8.2.0          # YOLOv8 — pose estimation model
+opencv-python>=4.9.0        # Webcam capture + frame rendering
+numpy>=1.26.0               # Angle math
+# Sound alerts use winsound (Python built-in on Windows) — no extra package needed
