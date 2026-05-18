@@ -1,15 +1,31 @@
-# Real-Time Posture Analyzer — Dependencies
+# Posture Analyzer — Multi-Model Research Edition
 #
-# GPU (CUDA) Note for RTX 5070 (Blackwell / Ada Lovelace):
-#   Install PyTorch with the correct CUDA toolkit first:
-#   https://pytorch.org/get-started/locally/
-#   e.g.:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
-#   Then install the rest of the packages below.
+# REQUIRES Python 3.12  (mediapipe, tensorflow, ai-edge-litert have no
+# wheels for Python 3.13/3.14 yet).  Create a 3.12 venv first:
+#   rmdir /s /q venv
+#   py -3.12 -m venv venv
+#   venv\Scripts\activate
 #
-# CPU-only (no GPU):
-#   pip install -r requirements.txt   (torch will be pulled automatically as a CPU build)
+# GPU (CUDA) for YOLOv8 on RTX 5070 — install PyTorch BEFORE this file:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+#
+# Then install everything:
+#   pip install -r requirements.txt
 
-ultralytics>=8.2.0          # YOLOv8 — pose estimation model
-opencv-python>=4.9.0        # Webcam capture + frame rendering
-numpy>=1.26.0               # Angle math
-# Sound alerts use winsound (Python built-in on Windows) — no extra package needed
+# ── Pose estimation models ────────────────────────────────────────────────────
+ultralytics>=8.2.0          # YOLOv8n-Pose
+mediapipe>=0.10.0           # BlazePose
+ai-edge-litert              # MoveNet: Google's lightweight TFLite runtime (Python 3.9-3.12)
+
+# ── Computer vision ───────────────────────────────────────────────────────────
+opencv-python>=4.9.0        # Webcam capture, frame processing, skeleton drawing
+numpy>=1.26.0               # Array / angle math
+
+# ── UI / display ──────────────────────────────────────────────────────────────
+Pillow>=10.0.0              # PIL.Image / ImageTk for tkinter camera feed
+# tkinter ships with standard Python on Windows — no install needed
+
+# ── Audio alerts ─────────────────────────────────────────────────────────────
+# winsound is built-in on Windows — no install required.
+# pygame is a cross-platform fallback:
+pygame>=2.5.0
